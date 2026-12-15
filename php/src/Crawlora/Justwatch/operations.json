@@ -1,0 +1,1461 @@
+{
+  "platform": "justwatch",
+  "operationCount": 21,
+  "operationIds": [
+    "justwatch-age-certifications",
+    "justwatch-discover",
+    "justwatch-episode-by-id",
+    "justwatch-episode-offers",
+    "justwatch-genre-titles",
+    "justwatch-genres",
+    "justwatch-monetization-titles",
+    "justwatch-new",
+    "justwatch-popular",
+    "justwatch-provider-titles",
+    "justwatch-providers",
+    "justwatch-search",
+    "justwatch-season-by-id",
+    "justwatch-season-episodes",
+    "justwatch-show-seasons",
+    "justwatch-title",
+    "justwatch-title-analysis",
+    "justwatch-title-by-id",
+    "justwatch-title-media",
+    "justwatch-title-offers",
+    "justwatch-title-similar"
+  ],
+  "methods": {
+    "age_certifications": "justwatch-age-certifications",
+    "discover": "justwatch-discover",
+    "episode_by_id": "justwatch-episode-by-id",
+    "episode_offers": "justwatch-episode-offers",
+    "genre_titles": "justwatch-genre-titles",
+    "genres": "justwatch-genres",
+    "monetization_titles": "justwatch-monetization-titles",
+    "new": "justwatch-new",
+    "popular": "justwatch-popular",
+    "provider_titles": "justwatch-provider-titles",
+    "providers": "justwatch-providers",
+    "search": "justwatch-search",
+    "season_by_id": "justwatch-season-by-id",
+    "season_episodes": "justwatch-season-episodes",
+    "show_seasons": "justwatch-show-seasons",
+    "title": "justwatch-title",
+    "title_analysis": "justwatch-title-analysis",
+    "title_by_id": "justwatch-title-by-id",
+    "title_media": "justwatch-title-media",
+    "title_offers": "justwatch-title-offers",
+    "title_similar": "justwatch-title-similar"
+  },
+  "operations": {
+    "justwatch-age-certifications": {
+      "id": "justwatch-age-certifications",
+      "method": "GET",
+      "path": "/justwatch/age-certifications",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-discover": {
+      "id": "justwatch-discover",
+      "method": "GET",
+      "path": "/justwatch/discover",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        },
+        {
+          "name": "genres",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "providers",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "production_countries",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "monetization_types",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "FLATRATE",
+            "FREE",
+            "ADS",
+            "RENT",
+            "BUY"
+          ]
+        },
+        {
+          "name": "year_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "year_max",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        },
+        {
+          "description": "Comma-separated JustWatch genre short names",
+          "in": "query",
+          "name": "genres",
+          "type": "string",
+          "x-example": "act,scf"
+        },
+        {
+          "description": "Comma-separated JustWatch provider short names",
+          "in": "query",
+          "name": "providers",
+          "type": "string",
+          "x-example": "nfx,amp"
+        },
+        {
+          "description": "Comma-separated two-letter ISO production-country codes",
+          "in": "query",
+          "name": "production_countries",
+          "type": "string",
+          "x-example": "KR,JP"
+        },
+        {
+          "description": "Comma-separated monetization types: FLATRATE, FREE, ADS, RENT, BUY",
+          "enum": [
+            "FLATRATE",
+            "FREE",
+            "ADS",
+            "RENT",
+            "BUY"
+          ],
+          "in": "query",
+          "name": "monetization_types",
+          "type": "string",
+          "x-example": "FLATRATE,FREE"
+        },
+        {
+          "description": "Minimum release year",
+          "in": "query",
+          "name": "year_min",
+          "type": "integer",
+          "x-example": 2020
+        },
+        {
+          "description": "Maximum release year",
+          "in": "query",
+          "name": "year_max",
+          "type": "integer",
+          "x-example": 2026
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-episode-by-id": {
+      "id": "justwatch-episode-by-id",
+      "method": "GET",
+      "path": "/justwatch/episode/by-id",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch episode id matching tse[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tse5550494"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-episode-offers": {
+      "id": "justwatch-episode-offers",
+      "method": "GET",
+      "path": "/justwatch/episode/offers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch episode id matching tse[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tse5550494"
+        },
+        {
+          "default": "US",
+          "description": "One to five comma-separated two-letter country codes",
+          "in": "query",
+          "name": "countries",
+          "type": "string",
+          "x-example": "US,GB"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-genre-titles": {
+      "id": "justwatch-genre-titles",
+      "method": "GET",
+      "path": "/justwatch/genre/titles",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "JustWatch genre short name",
+          "in": "query",
+          "name": "genre",
+          "required": true,
+          "type": "string",
+          "x-example": "act"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-genres": {
+      "id": "justwatch-genres",
+      "method": "GET",
+      "path": "/justwatch/genres",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-monetization-titles": {
+      "id": "justwatch-monetization-titles",
+      "method": "GET",
+      "path": "/justwatch/monetization/titles",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "monetization_type",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "FLATRATE",
+            "FREE",
+            "ADS",
+            "RENT",
+            "BUY"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Monetization type: FLATRATE, FREE, ADS, RENT, BUY",
+          "enum": [
+            "FLATRATE",
+            "FREE",
+            "ADS",
+            "RENT",
+            "BUY"
+          ],
+          "in": "query",
+          "name": "monetization_type",
+          "required": true,
+          "type": "string",
+          "x-example": "FLATRATE"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-new": {
+      "id": "justwatch-new",
+      "method": "GET",
+      "path": "/justwatch/new",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-popular": {
+      "id": "justwatch-popular",
+      "method": "GET",
+      "path": "/justwatch/popular",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        },
+        {
+          "description": "Opaque next_cursor from the prior response; omit for the first page",
+          "in": "query",
+          "name": "cursor",
+          "type": "string",
+          "x-example": "MQ=="
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-provider-titles": {
+      "id": "justwatch-provider-titles",
+      "method": "GET",
+      "path": "/justwatch/provider/titles",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "provider",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "JustWatch provider short name",
+          "in": "query",
+          "name": "provider",
+          "required": true,
+          "type": "string",
+          "x-example": "nfx"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 20 and clamps to 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "default": "all",
+          "description": "Title type: all, movie, show",
+          "enum": [
+            "all",
+            "movie",
+            "show"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "all"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-providers": {
+      "id": "justwatch-providers",
+      "method": "GET",
+      "path": "/justwatch/providers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-search": {
+      "id": "justwatch-search",
+      "method": "GET",
+      "path": "/justwatch/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "inception"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 10 and clamps to 25",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-season-by-id": {
+      "id": "justwatch-season-by-id",
+      "method": "GET",
+      "path": "/justwatch/season/by-id",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch season id matching tss[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tss297253"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-season-episodes": {
+      "id": "justwatch-season-episodes",
+      "method": "GET",
+      "path": "/justwatch/season/episodes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "season_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch season id matching tss[0-9]+",
+          "in": "query",
+          "name": "season_id",
+          "required": true,
+          "type": "string",
+          "x-example": "tss297253"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-show-seasons": {
+      "id": "justwatch-show-seasons",
+      "method": "GET",
+      "path": "/justwatch/show/seasons",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "show_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch show id matching ts[0-9]+",
+          "in": "query",
+          "name": "show_id",
+          "required": true,
+          "type": "string",
+          "x-example": "ts287292"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title": {
+      "id": "justwatch-title",
+      "method": "GET",
+      "path": "/justwatch/title",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "JustWatch title path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/us/movie/inception"
+        },
+        {
+          "description": "Absolute https://www.justwatch.com title URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.justwatch.com/us/movie/inception"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title-analysis": {
+      "id": "justwatch-title-analysis",
+      "method": "GET",
+      "path": "/justwatch/title/analysis",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "JustWatch title path",
+          "in": "query",
+          "name": "path",
+          "type": "string",
+          "x-example": "/us/movie/inception"
+        },
+        {
+          "description": "Absolute https://www.justwatch.com title URL",
+          "in": "query",
+          "name": "url",
+          "type": "string",
+          "x-example": "https://www.justwatch.com/us/movie/inception"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title-by-id": {
+      "id": "justwatch-title-by-id",
+      "method": "GET",
+      "path": "/justwatch/title/by-id",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tm92641"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title-media": {
+      "id": "justwatch-title-media",
+      "method": "GET",
+      "path": "/justwatch/title/media",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tm92641"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title-offers": {
+      "id": "justwatch-title-offers",
+      "method": "GET",
+      "path": "/justwatch/title/offers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "countries",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tm92641"
+        },
+        {
+          "default": "US",
+          "description": "One to five comma-separated two-letter country codes",
+          "in": "query",
+          "name": "countries",
+          "type": "string",
+          "x-example": "US,GB"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "justwatch-title-similar": {
+      "id": "justwatch-title-similar",
+      "method": "GET",
+      "path": "/justwatch/title/similar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "tm92641"
+        },
+        {
+          "default": "US",
+          "description": "Two-letter country code",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "default": "en",
+          "description": "Two-letter language code",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "en"
+        },
+        {
+          "description": "Maximum results, defaults to 10 and clamps to 25",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

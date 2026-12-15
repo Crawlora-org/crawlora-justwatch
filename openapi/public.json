@@ -1,0 +1,3274 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.AgeCertification": {
+      "properties": {
+        "technical_name": {
+          "description": "Age certification code used by JustWatch, for example `PG-13`.",
+          "example": "PG-13",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.AgeCertificationsResponse": {
+      "properties": {
+        "age_certifications": {
+          "description": "Age certifications used in the country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.AgeCertification"
+          },
+          "type": "array"
+        },
+        "country": {
+          "description": "Two-letter ISO country code the certifications apply to.",
+          "example": "US",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.AnalysisResponse": {
+      "properties": {
+        "summary": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.AnalysisSummary"
+            }
+          ],
+          "description": "Availability summary computed from the title's offers."
+        },
+        "title": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.TitleResponse"
+            }
+          ],
+          "description": "Title the summary was computed for."
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.AnalysisSummary": {
+      "properties": {
+        "available": {
+          "description": "Whether the title has at least one offer.",
+          "example": true,
+          "type": "boolean"
+        },
+        "best_buy": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.Offer"
+            }
+          ],
+          "description": "Cheapest `BUY` offer for the title. Omitted when there is none."
+        },
+        "best_free": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.Offer"
+            }
+          ],
+          "description": "Cheapest `FREE` offer for the title. Omitted when there is none."
+        },
+        "best_rent": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.Offer"
+            }
+          ],
+          "description": "Cheapest `RENT` offer for the title. Omitted when there is none."
+        },
+        "best_subscription": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.Offer"
+            }
+          ],
+          "description": "Cheapest `FLATRATE` or `ADS` offer for the title. Omitted when there is none."
+        },
+        "format_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of offers per picture format, keyed by format such as `HD` or `4K`.",
+          "type": "object"
+        },
+        "monetization_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Number of offers per monetization type, keyed by type such as `RENT` or `BUY`.",
+          "type": "object"
+        },
+        "price_ranges": {
+          "additionalProperties": {
+            "$ref": "#/definitions/justwatch.PriceRange"
+          },
+          "description": "Lowest and highest price per monetization type, keyed by type. Only offers with a price are counted.",
+          "type": "object"
+        },
+        "provider_count": {
+          "description": "Number of distinct providers that carry the title.",
+          "example": 6,
+          "type": "integer"
+        },
+        "total_offers": {
+          "description": "Total number of offers found for the title.",
+          "example": 15,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Backdrop": {
+      "properties": {
+        "url": {
+          "description": "URL of a backdrop image for the title.",
+          "example": "https://images.justwatch.com/backdrop/8735151/s1920/inception.jpg",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Clip": {
+      "properties": {
+        "external_id": {
+          "description": "Video id of the clip on the hosting site.",
+          "example": "8hP9D6kZseM",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Site hosting the clip, for example `YOUTUBE`.",
+          "example": "YOUTUBE",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL where the clip can be watched.",
+          "example": "https://www.youtube.com/watch?v=8hP9D6kZseM",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Credit": {
+      "properties": {
+        "character_name": {
+          "description": "Character the person plays. Omitted for crew roles.",
+          "example": "Dom Cobb",
+          "type": "string"
+        },
+        "name": {
+          "description": "Full name of the person.",
+          "example": "Leonardo DiCaprio",
+          "type": "string"
+        },
+        "person_id": {
+          "description": "JustWatch id of the person.",
+          "example": 1641,
+          "type": "integer"
+        },
+        "role": {
+          "description": "Role of the person on the title, for example `ACTOR`.",
+          "example": "ACTOR",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.DiscoverResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "genres": {
+          "description": "Genre short names that were used as filters.",
+          "example": [
+            "act"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "monetization_types": {
+          "description": "Monetization types that were used as filters, for example `FLATRATE`.",
+          "example": [
+            "FLATRATE"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "production_countries": {
+          "description": "Production country codes that were used as filters.",
+          "example": [
+            "KR"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "providers": {
+          "description": "Provider short names that were used as filters, for example `nfx`.",
+          "example": [
+            "nfx"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "results": {
+          "description": "Titles matching the request, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        },
+        "year_max": {
+          "description": "Latest release year used as a filter.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "year_min": {
+          "description": "Earliest release year used as a filter.",
+          "example": 2020,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.EpisodeByIDResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "episode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.EpisodeSummary"
+            }
+          ],
+          "description": "Episode that matches the requested id."
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.EpisodeCountryOffers": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the offers apply to.",
+          "example": "US",
+          "type": "string"
+        },
+        "episode": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.EpisodeSummary"
+            }
+          ],
+          "description": "Episode details as listed in this country."
+        },
+        "offers": {
+          "description": "Offers for the episode in this country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Offer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.EpisodeOffersResponse": {
+      "properties": {
+        "countries": {
+          "description": "Offers for the episode, one item per country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.EpisodeCountryOffers"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "JustWatch episode id the offers belong to, for example `tse5550494`.",
+          "example": "tse5550494",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.EpisodeSummary": {
+      "properties": {
+        "description": {
+          "description": "Short synopsis of the episode.",
+          "type": "string"
+        },
+        "episode_number": {
+          "description": "Number of the episode within its season.",
+          "example": 1,
+          "type": "integer"
+        },
+        "id": {
+          "description": "JustWatch episode id, for example `tse5550494`.",
+          "example": "tse5550494",
+          "type": "string"
+        },
+        "object_id": {
+          "description": "Numeric JustWatch id of the episode.",
+          "example": 5550494,
+          "type": "integer"
+        },
+        "object_type": {
+          "description": "JustWatch object type, `SHOW_EPISODE` for episodes.",
+          "example": "SHOW_EPISODE",
+          "type": "string"
+        },
+        "offers": {
+          "description": "Offers for the episode, when requested.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Offer"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "JustWatch page path of the episode.",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "URL of the still or poster image for the episode.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Episode title in the requested language.",
+          "example": "Long Day's Journey Into Night",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full JustWatch page URL of the episode.",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the episode.",
+          "example": 2022,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Genre": {
+      "properties": {
+        "short_name": {
+          "description": "Short genre code accepted as a filter, for example `act`.",
+          "example": "act",
+          "type": "string"
+        },
+        "translation": {
+          "description": "Genre name in the requested language, for example `Action & Adventure`.",
+          "example": "Action & Adventure",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.GenreTitlesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "genre": {
+          "description": "Genre short name the titles belong to, for example `act`.",
+          "example": "act",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles matching the request, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.GenresResponse": {
+      "properties": {
+        "genres": {
+          "description": "Genres available on JustWatch.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Genre"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "Two-letter language code the genre names are translated into.",
+          "example": "en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.MonetizationTitlesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "monetization_type": {
+          "description": "Monetization type the titles are offered under: `FLATRATE`, `FREE`, `ADS`, `RENT` or `BUY`.",
+          "example": "FLATRATE",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles matching the request, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.NewTitlesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "results": {
+          "description": "Newly added titles, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Offer": {
+      "properties": {
+        "availability": {
+          "description": "Availability of the offer as a schema.org URL, for example `https://schema.org/InStock`.",
+          "example": "https://schema.org/InStock",
+          "type": "string"
+        },
+        "category": {
+          "description": "Format label shown for the offer, for example `Blu-Ray`.",
+          "example": "Blu-Ray",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Currency of `price`, as an ISO 4217 code such as `USD`.",
+          "example": "USD",
+          "type": "string"
+        },
+        "monetization_type": {
+          "description": "How the title is offered: `FLATRATE`, `FREE`, `ADS`, `RENT` or `BUY`. JustWatch also uses `FAST` for free live channels and `CINEMA` for cinema tickets.",
+          "example": "RENT",
+          "type": "string"
+        },
+        "presentation_type": {
+          "description": "Picture format of the offer, for example `HD` or `4K`.",
+          "example": "4K",
+          "type": "string"
+        },
+        "price": {
+          "description": "Price of the offer in `currency`. Omitted for free and subscription offers without a price.",
+          "example": 4.99,
+          "type": "number"
+        },
+        "provider": {
+          "description": "Name of the provider offering the title, for example `Amazon Video`.",
+          "example": "Amazon Video",
+          "type": "string"
+        },
+        "provider_id": {
+          "description": "JustWatch id of the provider.",
+          "example": 10,
+          "type": "integer"
+        },
+        "provider_short": {
+          "description": "Short provider code, for example `amz`.",
+          "example": "amz",
+          "type": "string"
+        },
+        "provider_technical": {
+          "description": "Technical provider name used by JustWatch, for example `amazon`.",
+          "example": "amazon",
+          "type": "string"
+        },
+        "url": {
+          "description": "Link to watch or buy the title at the provider.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.PopularResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "has_next_page": {
+          "description": "Whether more popular titles are available after this page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "next_cursor": {
+          "description": "Cursor to pass as `cursor` to get the next page.",
+          "example": "Mg==",
+          "type": "string"
+        },
+        "results": {
+          "description": "Popular titles in ranked order, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.PriceRange": {
+      "properties": {
+        "currency": {
+          "description": "Currency of the prices, as an ISO 4217 code such as `USD`.",
+          "example": "USD",
+          "type": "string"
+        },
+        "max": {
+          "description": "Highest price among the offers of this type.",
+          "example": 14.99,
+          "type": "number"
+        },
+        "min": {
+          "description": "Lowest price among the offers of this type.",
+          "example": 2.99,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Provider": {
+      "properties": {
+        "clear_name": {
+          "description": "Display name of the provider, for example `Netflix`.",
+          "example": "Netflix",
+          "type": "string"
+        },
+        "icon_url": {
+          "description": "URL of the provider's icon image.",
+          "example": "https://images.justwatch.com/icon/207360008/s100/netflix.jpg",
+          "type": "string"
+        },
+        "id": {
+          "description": "JustWatch id of the provider.",
+          "example": 8,
+          "type": "integer"
+        },
+        "short_name": {
+          "description": "Short provider code accepted as a filter, for example `nfx`.",
+          "example": "nfx",
+          "type": "string"
+        },
+        "technical_name": {
+          "description": "Technical provider name used by JustWatch, for example `netflix`.",
+          "example": "netflix",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.ProviderTitlesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Provider short name the titles are available on, for example `nfx`.",
+          "example": "nfx",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles matching the request, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Content type filter applied: `all`, `movie` or `show`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.ProvidersResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the providers are available in.",
+          "example": "US",
+          "type": "string"
+        },
+        "providers": {
+          "description": "Streaming and purchase providers available in the country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Provider"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.Scoring": {
+      "properties": {
+        "best_rating": {
+          "description": "Top of the scale for `justwatch_rating`, for example `100`.",
+          "example": "100",
+          "type": "string"
+        },
+        "certified_fresh": {
+          "description": "Whether the title carries the Rotten Tomatoes Certified Fresh badge.",
+          "example": true,
+          "type": "boolean"
+        },
+        "imdb_score": {
+          "description": "IMDb user rating out of 10.",
+          "example": 8.8,
+          "type": "number"
+        },
+        "imdb_votes": {
+          "description": "Number of IMDb votes behind `imdb_score`.",
+          "example": 2798306,
+          "type": "integer"
+        },
+        "justwatch_rating": {
+          "description": "JustWatch user rating, on the scale given by `best_rating`.",
+          "example": 97,
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of ratings behind `justwatch_rating`.",
+          "example": 77696,
+          "type": "integer"
+        },
+        "tmdb_popularity": {
+          "description": "TMDB popularity score for the title.",
+          "example": 38.5801,
+          "type": "number"
+        },
+        "tmdb_score": {
+          "description": "TMDB user rating for the title.",
+          "example": 8.372,
+          "type": "number"
+        },
+        "tomato_meter": {
+          "description": "Rotten Tomatoes Tomatometer score, as a percentage.",
+          "example": 87,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SearchResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "query": {
+          "description": "Search text that was run.",
+          "example": "inception",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles matching the search text, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SearchTitle": {
+      "properties": {
+        "id": {
+          "description": "JustWatch title id, for example `tm92641` for a movie.",
+          "example": "tm92641",
+          "type": "string"
+        },
+        "object_id": {
+          "description": "Numeric JustWatch id of the title.",
+          "example": 92641,
+          "type": "integer"
+        },
+        "object_type": {
+          "description": "JustWatch object type of the title, for example `MOVIE` or `SHOW`.",
+          "example": "MOVIE",
+          "type": "string"
+        },
+        "offers": {
+          "description": "Streaming, rental and purchase offers for the title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Offer"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "JustWatch page path of the title, for example `/us/movie/inception`.",
+          "example": "/us/movie/inception",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "URL of the poster image for the title.",
+          "example": "https://images.justwatch.com/poster/302449148/s718/inception.jpg",
+          "type": "string"
+        },
+        "production_countries": {
+          "description": "ProductionCountries lists the title's country of origin as two-letter ISO\ncodes. It is only populated on surfaces that request it, such as discover.",
+          "example": [
+            "KR"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Name of the title in the requested language.",
+          "example": "Inception",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full JustWatch page URL of the title.",
+          "example": "https://www.justwatch.com/us/movie/inception",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the title.",
+          "example": 2010,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SeasonByIDResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "season": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.SeasonSummary"
+            }
+          ],
+          "description": "Season that matches the requested id."
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SeasonEpisodesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "episodes": {
+          "description": "Episodes of the season, in order.",
+          "items": {
+            "$ref": "#/definitions/justwatch.EpisodeSummary"
+          },
+          "type": "array"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "season": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.SeasonSummary"
+            }
+          ],
+          "description": "Season the episodes belong to."
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SeasonSummary": {
+      "properties": {
+        "description": {
+          "description": "Short synopsis of the season.",
+          "type": "string"
+        },
+        "id": {
+          "description": "JustWatch season id, for example `tss297253`.",
+          "example": "tss297253",
+          "type": "string"
+        },
+        "object_id": {
+          "description": "Numeric JustWatch id of the season.",
+          "example": 297253,
+          "type": "integer"
+        },
+        "object_type": {
+          "description": "JustWatch object type, `SHOW_SEASON` for seasons.",
+          "example": "SHOW_SEASON",
+          "type": "string"
+        },
+        "path": {
+          "description": "JustWatch page path of the season.",
+          "example": "/us/tv-show/from/season-1",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "URL of the poster image for the season.",
+          "example": "https://images.justwatch.com/poster/320190730/s718/season-1.jpg",
+          "type": "string"
+        },
+        "season_number": {
+          "description": "Number of the season within the show.",
+          "example": 1,
+          "type": "integer"
+        },
+        "title": {
+          "description": "Season title, for example `Season 1`.",
+          "example": "Season 1",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full JustWatch page URL of the season.",
+          "example": "https://www.justwatch.com/us/tv-show/from/season-1",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the season.",
+          "example": 2022,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.ShowSeasonsResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "seasons": {
+          "description": "Seasons of the show, in order.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SeasonSummary"
+          },
+          "type": "array"
+        },
+        "show": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.TitleResponse"
+            }
+          ],
+          "description": "Show the seasons belong to."
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.SimilarTitlesResponse": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "id": {
+          "description": "JustWatch title id the similar titles are based on, for example `tm92641`.",
+          "example": "tm92641",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "results": {
+          "description": "Titles similar to the requested one, one item per title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.SearchTitle"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.TitleCountryOffers": {
+      "properties": {
+        "country": {
+          "description": "Two-letter ISO country code the offers apply to.",
+          "example": "US",
+          "type": "string"
+        },
+        "offers": {
+          "description": "Offers for the title in this country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Offer"
+          },
+          "type": "array"
+        },
+        "title": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.TitleResponse"
+            }
+          ],
+          "description": "Title details as listed in this country."
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.TitleMediaResponse": {
+      "properties": {
+        "backdrops": {
+          "description": "Backdrop images for the title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Backdrop"
+          },
+          "type": "array"
+        },
+        "clips": {
+          "description": "Trailers and other video clips for the title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Clip"
+          },
+          "type": "array"
+        },
+        "country": {
+          "description": "Two-letter ISO country code the results are for.",
+          "example": "US",
+          "type": "string"
+        },
+        "credits": {
+          "description": "Cast and crew credited on the title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Credit"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "JustWatch title id the media belongs to, for example `tm92641`.",
+          "example": "tm92641",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        },
+        "title": {
+          "description": "Name of the title in the requested language.",
+          "example": "Inception",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.TitleOffersResponse": {
+      "properties": {
+        "countries": {
+          "description": "Offers for the title, one item per country.",
+          "items": {
+            "$ref": "#/definitions/justwatch.TitleCountryOffers"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "JustWatch title id the offers belong to, for example `tm92641`.",
+          "example": "tm92641",
+          "type": "string"
+        },
+        "language": {
+          "description": "Two-letter language code used for titles and descriptions.",
+          "example": "en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.TitleResponse": {
+      "properties": {
+        "content_rating": {
+          "description": "Age or content rating shown for the title.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Synopsis of the title.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Members of the upstream title that are not modelled above (title-by-id and title-offers only):\n`__typename`, `popularityRank` (rank, trend and trendDifference), `totalSeasonCount` for shows, and in `content`\nthe `originalTitle`, `productionCountries`, `isReleased`, `genres` (with `shortName` and `technicalName`),\n`externalIds` (`imdbId` and `tmdbId`), `backdrops`, `credits`, `clips` (with `sourceUrl` and `name`) and\n`interactions` (`likelistAdditions` and `dislikelistAdditions`).",
+          "type": "object"
+        },
+        "genres": {
+          "description": "Genre names of the title.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "JustWatch title id, for example `tm92641` for a movie.",
+          "example": "tm92641",
+          "type": "string"
+        },
+        "object_id": {
+          "description": "Numeric JustWatch id of the title.",
+          "example": 92641,
+          "type": "integer"
+        },
+        "object_type": {
+          "description": "JustWatch object type of the title, for example `MOVIE` or `SHOW`.",
+          "example": "MOVIE",
+          "type": "string"
+        },
+        "offers": {
+          "description": "Streaming, rental and purchase offers for the title.",
+          "items": {
+            "$ref": "#/definitions/justwatch.Offer"
+          },
+          "type": "array"
+        },
+        "path": {
+          "description": "JustWatch page path of the title, for example `/us/movie/inception`.",
+          "example": "/us/movie/inception",
+          "type": "string"
+        },
+        "poster_url": {
+          "description": "URL of the poster image for the title.",
+          "example": "https://images.justwatch.com/poster/302449148/s718/inception.jpg",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date of the title, for example `2010-07-14`.",
+          "example": "2010-07-14",
+          "type": "string"
+        },
+        "runtime": {
+          "description": "Running time as an ISO 8601 duration, for example `PT2H28M0S`.",
+          "example": "PT2H28M0S",
+          "type": "string"
+        },
+        "scoring": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/justwatch.Scoring"
+            }
+          ],
+          "description": "User and critic ratings for the title."
+        },
+        "title": {
+          "description": "Name of the title in the requested language.",
+          "example": "Inception",
+          "type": "string"
+        },
+        "url": {
+          "description": "Full JustWatch page URL of the title.",
+          "example": "https://www.justwatch.com/us/movie/inception",
+          "type": "string"
+        },
+        "year": {
+          "description": "Release year of the title.",
+          "example": 2010,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.ageCertificationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.AgeCertificationsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.analysisResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.AnalysisResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.discoverResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.DiscoverResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.episodeByIDResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.EpisodeByIDResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.episodeOffersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.EpisodeOffersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.genreTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.GenreTitlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.genresResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.GenresResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.monetizationTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.MonetizationTitlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.newTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.NewTitlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.popularResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.PopularResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.providerTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.ProviderTitlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.providersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.ProvidersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.seasonByIDResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.SeasonByIDResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.seasonEpisodesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.SeasonEpisodesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.showSeasonsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.ShowSeasonsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.similarTitlesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.SimilarTitlesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.titleMediaResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.TitleMediaResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.titleOffersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.TitleOffersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "justwatch.titleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/justwatch.TitleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/justwatch/age-certifications": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the JustWatch age certification technical names for a country, such as `PG-13` for the US. `country` is a two-letter code and defaults to `US`. An invalid country returns `400`, and an unexpectedly empty result returns `503`.",
+        "operationId": "justwatch-age-certifications",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.ageCertificationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch age certifications",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/discover": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns popular movies and shows filtered by optional genre short names, provider short names, production countries, monetization types, and release year bounds. Combine `providers` with `production_countries` to build charts such as most popular Korean or Japanese titles on a given service. Type accepts only `all`, `movie`, or `show`; monetization_types accepts only `FLATRATE`, `FREE`, `ADS`, `RENT`, or `BUY`.",
+        "operationId": "justwatch-discover",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          },
+          {
+            "description": "Comma-separated JustWatch genre short names",
+            "in": "query",
+            "name": "genres",
+            "type": "string",
+            "x-example": "act,scf"
+          },
+          {
+            "description": "Comma-separated JustWatch provider short names",
+            "in": "query",
+            "name": "providers",
+            "type": "string",
+            "x-example": "nfx,amp"
+          },
+          {
+            "description": "Comma-separated two-letter ISO production-country codes",
+            "in": "query",
+            "name": "production_countries",
+            "type": "string",
+            "x-example": "KR,JP"
+          },
+          {
+            "description": "Comma-separated monetization types: FLATRATE, FREE, ADS, RENT, BUY",
+            "enum": [
+              "FLATRATE",
+              "FREE",
+              "ADS",
+              "RENT",
+              "BUY"
+            ],
+            "in": "query",
+            "name": "monetization_types",
+            "type": "string",
+            "x-example": "FLATRATE,FREE"
+          },
+          {
+            "description": "Minimum release year",
+            "in": "query",
+            "name": "year_min",
+            "type": "integer",
+            "x-example": 2020
+          },
+          {
+            "description": "Maximum release year",
+            "in": "query",
+            "name": "year_max",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.discoverResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover JustWatch titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/episode/by-id": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up one JustWatch episode by its raw `id` (`tse` followed by digits, such as `tse5550494`), in the `country` (default `US`) and `language` (default `en`) you choose. Returns the title, year, episode number, description, poster, paths, and streaming offers with provider, monetization type, presentation type, price and currency. A valid id with no match returns `404`.",
+        "operationId": "justwatch-episode-by-id",
+        "parameters": [
+          {
+            "description": "Raw JustWatch episode id matching tse[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tse5550494"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.episodeByIDResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch episode by raw id",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/episode/offers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the streaming offers for one JustWatch episode `id` (`tse` followed by digits) across one to five comma-separated country codes in `countries` (default `US`), with `language` defaulting to `en`. Each country entry lists offers by provider, monetization type, presentation type, price and currency, with the episode details. An unknown id returns `404`.",
+        "operationId": "justwatch-episode-offers",
+        "parameters": [
+          {
+            "description": "Raw JustWatch episode id matching tse[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tse5550494"
+          },
+          {
+            "default": "US",
+            "description": "One to five comma-separated two-letter country codes",
+            "in": "query",
+            "name": "countries",
+            "type": "string",
+            "x-example": "US,GB"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.episodeOffersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch episode offers",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/genre/titles": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists popular JustWatch titles for one genre short name in `genre`, such as `act`. `type` is `all`, `movie` or `show` (default `all`), `limit` defaults to 20 and is capped at 50, and `country` and `language` default to `US` and `en`. Each title has its id, year, path, poster, production countries and offers. Find genre names with the genres endpoint.",
+        "operationId": "justwatch-genre-titles",
+        "parameters": [
+          {
+            "description": "JustWatch genre short name",
+            "in": "query",
+            "name": "genre",
+            "required": true,
+            "type": "string",
+            "x-example": "act"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.genreTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch genre titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/genres": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the JustWatch genres, each with its `short_name` (such as `act`) and a translated name in the `language` you choose (two-letter code, default `en`). Use the short names as the `genre` input of the genre titles endpoint. An invalid language returns `400`.",
+        "operationId": "justwatch-genres",
+        "parameters": [
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.genresResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch genres",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/monetization/titles": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns popular titles for one monetization type. monetization_type accepts only `FLATRATE`, `FREE`, `ADS`, `RENT`, or `BUY`; type accepts only `all`, `movie`, or `show`.",
+        "operationId": "justwatch-monetization-titles",
+        "parameters": [
+          {
+            "description": "Monetization type: FLATRATE, FREE, ADS, RENT, BUY",
+            "enum": [
+              "FLATRATE",
+              "FREE",
+              "ADS",
+              "RENT",
+              "BUY"
+            ],
+            "in": "query",
+            "name": "monetization_type",
+            "required": true,
+            "type": "string",
+            "x-example": "FLATRATE"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.monetizationTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch monetization titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/new": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns newly available movies and shows. Type accepts only `all`, `movie`, or `show`; limit defaults to 20 and clamps to 50.",
+        "operationId": "justwatch-new",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.newTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get new JustWatch titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/popular": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns popular movies and shows. Type accepts only `all`, `movie`, or `show`; limit defaults to 20 and clamps to 50.",
+        "operationId": "justwatch-popular",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          },
+          {
+            "description": "Opaque next_cursor from the prior response; omit for the first page",
+            "in": "query",
+            "name": "cursor",
+            "type": "string",
+            "x-example": "MQ=="
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.popularResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get popular JustWatch titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/provider/titles": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns popular movies and shows available on one streaming provider, by JustWatch provider short name such as `nfx`, for a country (default `US`) and language (default `en`). Filter to movies or shows with `type` and cap results with `limit` (default 20, max 50). Each title has its name, year, type, poster, JustWatch URL and offers with price, currency and monetization type.",
+        "operationId": "justwatch-provider-titles",
+        "parameters": [
+          {
+            "description": "JustWatch provider short name",
+            "in": "query",
+            "name": "provider",
+            "required": true,
+            "type": "string",
+            "x-example": "nfx"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 20 and clamps to 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "default": "all",
+            "description": "Title type: all, movie, show",
+            "enum": [
+              "all",
+              "movie",
+              "show"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "all"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.providerTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch provider titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/providers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the streaming providers JustWatch tracks in a country. `country` is a two-letter code and defaults to `US`. Each provider has its id, clear name, short name, technical name and an absolute icon URL. An invalid country returns `400`.",
+        "operationId": "justwatch-providers",
+        "parameters": [
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.providersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch providers",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches JustWatch titles. Country must be a two-letter ISO code such as `US`; language must be a two-letter code such as `en`.",
+        "operationId": "justwatch-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "inception"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 10 and clamps to 25",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search JustWatch titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/season/by-id": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up one JustWatch season by its raw `id` (`tss` followed by digits, such as `tss297253`), in the `country` (default `US`) and `language` (default `en`) you choose. Returns the season title, number, year, description, path, URL and poster. A valid id with no match returns `404`.",
+        "operationId": "justwatch-season-by-id",
+        "parameters": [
+          {
+            "description": "Raw JustWatch season id matching tss[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tss297253"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.seasonByIDResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch season by raw id",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/season/episodes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the episodes of a JustWatch season given as `season_id` (`tss` followed by digits), with `country` defaulting to `US` and `language` to `en`. Each episode has its number, title, description and streaming offers with provider, price and currency. Path, URL and poster appear only when JustWatch has them for that episode. An unknown season returns `404`.",
+        "operationId": "justwatch-season-episodes",
+        "parameters": [
+          {
+            "description": "Raw JustWatch season id matching tss[0-9]+",
+            "in": "query",
+            "name": "season_id",
+            "required": true,
+            "type": "string",
+            "x-example": "tss297253"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.seasonEpisodesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch season episodes",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/show/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the seasons of a JustWatch show given as `show_id` (`ts` followed by digits, such as `ts287292`), with `country` defaulting to `US` and `language` to `en`. Each season has its number, title, year, description, path and poster. The show itself comes back with genres, scoring, runtime and offers. An unknown show returns `404`.",
+        "operationId": "justwatch-show-seasons",
+        "parameters": [
+          {
+            "description": "Raw JustWatch show id matching ts[0-9]+",
+            "in": "query",
+            "name": "show_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ts287292"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.showSeasonsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch show seasons",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the details of a JustWatch movie or show. Pass exactly one of `path` (such as `/us/movie/inception`) or `url` (an absolute JustWatch address). The response has the title, year, genres, runtime, content rating, `scoring` (IMDb and TMDB scores, tomato meter, JustWatch rating) and current offers. Titles with no offers still return metadata; a missing page returns `404`.",
+        "operationId": "justwatch-title",
+        "parameters": [
+          {
+            "description": "JustWatch title path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/us/movie/inception"
+          },
+          {
+            "description": "Absolute https://www.justwatch.com title URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.justwatch.com/us/movie/inception"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.titleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch title details",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title/analysis": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Fetches a JustWatch title page and summarizes provider availability, monetization buckets, formats, price ranges, and best rent/buy/free/subscription options. Pass exactly one of `path` or `url`.",
+        "operationId": "justwatch-title-analysis",
+        "parameters": [
+          {
+            "description": "JustWatch title path",
+            "in": "query",
+            "name": "path",
+            "type": "string",
+            "x-example": "/us/movie/inception"
+          },
+          {
+            "description": "Absolute https://www.justwatch.com title URL",
+            "in": "query",
+            "name": "url",
+            "type": "string",
+            "x-example": "https://www.justwatch.com/us/movie/inception"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.analysisResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Analyze JustWatch title availability",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title/by-id": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up a JustWatch movie or show by its raw `id` (`tm` or `ts` followed by digits, such as `tm92641`), with `country` defaulting to `US` and `language` to `en`. Returns the title, year, genres, runtime, content rating, description, scoring, and offers with provider, monetization type, price and currency. A valid id with no match returns `404`.",
+        "operationId": "justwatch-title-by-id",
+        "parameters": [
+          {
+            "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tm92641"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.titleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch title by raw id",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title/media": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the media for a JustWatch movie or show `id` (`tm` or `ts` followed by digits): credits with role, name, character and person id, video clips with provider and URL, and backdrop image URLs. `country` defaults to `US` and `language` to `en`. YouTube clips carry a watch URL. An unknown id returns `404`.",
+        "operationId": "justwatch-title-media",
+        "parameters": [
+          {
+            "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tm92641"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.titleMediaResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch title media",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title/offers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the streaming offers for a JustWatch movie or show `id` across one to five comma-separated country codes in `countries` (default `US`), with `language` defaulting to `en`. Each country entry has its offers (provider, monetization type, presentation type, price, currency) and the title details. An unknown id returns `404`.",
+        "operationId": "justwatch-title-offers",
+        "parameters": [
+          {
+            "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tm92641"
+          },
+          {
+            "default": "US",
+            "description": "One to five comma-separated two-letter country codes",
+            "in": "query",
+            "name": "countries",
+            "type": "string",
+            "x-example": "US,GB"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.titleOffersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get JustWatch title offers",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    },
+    "/justwatch/title/similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists titles similar to a JustWatch movie or show `id` (`tm` or `ts` followed by digits). `limit` defaults to 10 and is capped at 25; `country` defaults to `US` and `language` to `en`. Each result has its id, type, title, year, path, poster, production countries and offers. An unknown id returns `404`.",
+        "operationId": "justwatch-title-similar",
+        "parameters": [
+          {
+            "description": "Raw JustWatch movie/show id matching tm[0-9]+ or ts[0-9]+",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "tm92641"
+          },
+          {
+            "default": "US",
+            "description": "Two-letter country code",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "default": "en",
+            "description": "Two-letter language code",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          },
+          {
+            "description": "Maximum results, defaults to 10 and clamps to 25",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/justwatch.similarTitlesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get similar JustWatch titles",
+        "tags": [
+          "justwatch"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "justwatch"
+    }
+  ]
+}

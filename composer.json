@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/justwatch",
+  "description": "PHP client for Crawlora's hosted JustWatch API. Access streaming availability, title discovery, episodes, country-specific offers, and providers.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "justwatch",
+    "justwatch-api",
+    "justwatch-scraper",
+    "justwatch-data",
+    "justwatch-streaming-availability",
+    "justwatch-title-discovery",
+    "justwatch-episodes",
+    "justwatch-country-specific-offers",
+    "justwatch-providers"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Justwatch\\": "php/src/Crawlora/Justwatch/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Justwatch\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=justwatch-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-justwatch",
+    "docs": "https://github.com/Crawlora-org/crawlora-justwatch/blob/main/php/README.md"
+  }
+}
